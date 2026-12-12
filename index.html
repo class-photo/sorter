@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="사진분류"><meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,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">
+<title>우리반 사진 분류기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css" rel="stylesheet">
+<style>
+/* VOICE: 교실 게시판처럼 따뜻하지만, 한눈에 읽히는 게 먼저
+   IDEA: 아이 이름표(명찰) — 아이마다 이름표 카드, 얼굴 사진이 붙으면 완성
+   PICTURE: 이름표가 줄지어 붙은 게시판 + 사진을 던져 넣는 큰 바구니
+   COLOUR/TYPE: 명찰 노랑 #ffd23f, 남색 글씨 #18203a, 다홍 #f2552c, 초록 #11865b / 제목 Jua, 본문 Pretendard
+   LAYOUT: 위 폴더 바, ① 이름표, ② 사진 넣기, ③ 결과 */
+:root{color-scheme:light dark;--bg:light-dark(#fff9ec,#121726);--ink:light-dark(#18203a,#f5f2ea);--sub:light-dark(#3f4860,#c9cedb);
+--tag:#ffd23f;--tagInk:#18203a;--card:light-dark(#ffffff,#1c2336);--line:light-dark(#e6d9bb,#323b55);--acc:#f2552c;--ok:#11865b;--okBg:light-dark(#dcf3e8,#173a2d);--noBg:light-dark(#ffe6dd,#40241d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,.name{font-family:Jua,Pretendard,sans-serif;font-weight:400;letter-spacing:0}
+.band{padding:clamp(22px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.btn{font:700 17px Pretendard,sans-serif;border:0;border-radius:12px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.hot{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+<style>
+header{background:var(--tag);color:var(--tagInk)}
+header .band{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-block:20px}
+header h1{margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.05}
+header p{margin:4px 0 0;font-size:17px;font-weight:600}
+.folder{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#ffffffb0;border-radius:14px;padding:8px 8px 8px 16px}
+.folder span{font-size:17px;font-weight:700}
+header .btn{background:var(--tagInk);color:#fff}
+#syncState{font-size:15px;font-weight:700}
+#syncState:empty{display:none}
+.cbox{display:flex;gap:10px;align-items:flex-start;font-weight:700;margin:14px 0;cursor:pointer}.cbox input{width:24px;height:24px;flex:none;accent-color:var(--acc)}
+.opt{background:var(--bg);border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:16px}.opt>b:first-child{display:block;font-size:18px}
+.warnline{color:var(--acc);font-weight:700}
+#warn{display:none;background:var(--acc);color:#fff;text-align:center;padding:14px 16px;font-weight:700}
+</style>
+<div id="warn">이 프로그램은 컴퓨터의 크롬(Chrome)이나 엣지(Edge)에서 열어야 PC 폴더에 바로 저장할 수 있어요.</div>
+<header><div class="band">
+  <div><h1>우리반 사진 분류기</h1><p>기본은 이 기기 안에만 저장돼요. 연동은 동의한 사람만 켤 수 있어요.</p></div>
+  <div class="folder"><span id="folderName">반 폴더를 먼저 골라주세요</span>
+    <button class="btn mobhide" id="pickBtn">반 폴더 고르기</button>
+    <button class="btn mobhide" id="reopenBtn" hidden>지난 폴더 열기</button>
+    <button class="btn" id="syncBtn">PC·폰 연동</button><span id="syncState"></span></div>
+</div></header>
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.head h2{margin:0;font-size:32px;line-height:1.1;display:flex;gap:12px;align-items:center}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tag);color:var(--tagInk);font-size:24px}
+.desc{margin:6px 0 0 52px;font-size:17px;color:var(--sub)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+#board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tag{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line),0 8px 20px #18203a12;display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:center;border-top:10px solid var(--tag)}
+.tag.ready{border-top-color:var(--ok)}
+.face{width:68px;height:68px;border-radius:50%;border:3px dashed var(--line);background:var(--bg) center/cover;cursor:pointer;display:grid;place-items:center;font:700 14px/1.2 Pretendard,sans-serif;color:var(--sub);text-align:center;padding:0}
+.tag.ready .face{border:3px solid var(--ok)}
+.name{font-size:27px;line-height:1.1;display:block;overflow-wrap:anywhere}
+.pill{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:700;background:var(--noBg);color:var(--acc)}
+.tag.ready .pill{background:var(--okBg);color:var(--ok)}
+.stats{grid-column:1/-1;display:flex;gap:8px;font-size:15px;font-weight:600;color:var(--sub)}
+.stats span{flex:1;background:var(--bg);border-radius:10px;padding:6px 8px;text-align:center}
+.stats b{display:block;font-size:22px;line-height:1.1;color:var(--ink)}
+.tag .row{grid-column:1/-1;display:flex;gap:6px}
+.tag .row button{flex:1;font:700 15px Pretendard,sans-serif;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tag .row button.del{flex:0 0 44px;color:var(--acc)}
+.tag .row button:disabled{opacity:.35;cursor:default}
+.empty{grid-column:1/-1;border:3px dashed var(--line);border-radius:18px;padding:32px;text-align:center;font-size:18px;color:var(--sub)}
+</style>
+<section class="band">
+  <div class="head"><div><h2><span class="num">1</span>아이 이름표</h2><p class="desc">동그라미를 눌러 아이 얼굴 사진을 넣어주세요. 한 아이당 2~4장이면 더 정확해요.</p></div>
+    <div class="tools"><button class="btn ghost" id="pasteBtn" disabled>명단 붙여넣기</button><button class="btn ghost" id="addBtn" disabled>+ 아이 추가</button></div></div>
+  <div id="board"><div class="empty">반 폴더를 고르면 아이 이름표가 여기에 생겨요</div></div>
+</section>
+
+<style>
+#drop{border:3px dashed var(--ink);border-radius:22px;padding:clamp(26px,4vw,48px);text-align:center;background:var(--card);transition:border-color .2s,background .2s}
+#drop.on{border-color:var(--acc);background:var(--noBg)}
+#drop h3{font-size:32px;line-height:1.2;margin:0 0 8px}
+#drop p{margin:0 0 20px;color:var(--sub);font-size:17px}
+.opts{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;margin-top:18px;font-size:17px;font-weight:600}
+.opts label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.opts input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc)}
+.opts input[type=range]{width:170px;accent-color:var(--acc)}
+.opts b{font-size:20px}
+.watch{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#watchName{font-size:16px;color:var(--sub)}
+#bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:20px}
+#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#status{margin-top:10px;font-size:19px;font-weight:700;min-height:1.5em}
+</style>
+<section class="band">
+  <div class="head"><div><h2><span class="num">2</span>사진 넣기</h2><p class="desc">여기에 넣거나, 반 폴더 안 <b>받은사진</b> 폴더에 넣으면 알아서 나눠져요.</p></div></div>
+  <div id="drop">
+    <h3>사진을 여기로 끌어다 놓으세요</h3>
+    <p>여러 장이나 폴더째로 넣어도 돼요. <b>이미 분류한 사진은 알아서 건너뛰니까</b> 오늘 찍은 사진을 한꺼번에 골라도 돼요.</p>
+    <div class="tools" style="justify-content:center">
+      <button class="btn hot" id="filesBtn" disabled>사진 고르기</button>
+      <button class="btn ghost mobhide" id="dirBtn" disabled>폴더째로 고르기</button>
+    </div>
+  </div>
+  <div class="opts">
+    <label class="mobhide"><input type="checkbox" id="auto" checked> 받은사진 폴더 자동 분류</label>
+    <span class="mobhide watch"><button class="btn ghost" id="watchBtn">자동으로 볼 폴더</button> <span id="watchName">아이클라우드·원드라이브 사진 폴더를 고르면 새 사진을 알아서 분류해요</span></span>
+    <label>단체사진 기준 점수 <input type="range" id="good" min="30" max="85" step="5" value="55"> <b id="goodV">55</b>점</label>
+  </div>
+  <div id="bar"><i></i></div>
+  <div id="status">얼굴인식 준비 중…</div>
+</section>
+
+<style>
+#log{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}
+#log li{background:var(--card);border-radius:12px;padding:10px 14px;display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:6px solid var(--ok)}
+#log li.bad{border-left-color:var(--acc)}
+#log .fn{font-weight:700;overflow-wrap:anywhere}
+#log .to{display:flex;gap:6px;flex-wrap:wrap}
+#log .to span{background:var(--okBg);color:var(--ok);font-weight:700;border-radius:99px;padding:2px 12px;font-size:16px}
+#log li.bad .to span{background:var(--noBg);color:var(--acc)}
+#log .why{width:100%;font-size:15px;color:var(--sub)}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:20px}
+.help div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px}
+.help b{display:block;font-size:18px}
+#sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+#sum button{font:inherit;text-align:left;border:0;cursor:pointer;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:inset 0 0 0 3px transparent}
+#sum button.on{box-shadow:inset 0 0 0 3px var(--acc)}
+#sum b{display:block;font:400 30px/1.1 Jua,sans-serif}
+#sum span{font-size:16px;font-weight:700;color:var(--sub)}
+#sum button:focus-visible,#fbar button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#fbar{margin-bottom:10px;font-size:17px;font-weight:700;min-height:0}
+#fbar:empty{display:none}
+#fbar button{font:700 15px Pretendard,sans-serif;border:0;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 14px;cursor:pointer;margin-left:8px;min-height:36px}
+#rlist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;max-height:620px;overflow:auto}
+#rlist li{background:var(--card);border-radius:14px;padding:10px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+#rlist li.none{display:block;background:none;color:var(--sub);font-size:17px;padding:20px 4px}
+#rlist li.err{box-shadow:inset 6px 0 0 var(--acc)}
+#rlist img,#rlist .noimg{width:72px;height:72px;object-fit:cover;border-radius:10px;background:var(--line)}
+#rlist .fn{font-weight:700;font-size:17px;overflow-wrap:anywhere;display:block}
+#rlist .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:15px;font-weight:700;border-radius:99px;padding:2px 12px;background:var(--okBg);color:var(--ok)}
+.chip.q{background:light-dark(#fff0c7,#4a3a12);color:light-dark(#7a4d00,#ffd27a)}
+.chip.none{background:var(--line);color:var(--ink)}
+#rlist .mv{font:700 15px Pretendard,sans-serif;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+#rlist .why{grid-column:2/-1;font-size:14px;color:var(--sub)}
+.note-title{font-size:16px;font-weight:700;color:var(--sub);margin:0 0 6px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pick button{font:700 17px Pretendard,sans-serif;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;padding:6px 10px;overflow-wrap:anywhere}
+@media(max-width:560px){#rlist li{grid-template-columns:56px minmax(0,1fr)}#rlist img,#rlist .noimg{width:56px;height:56px}#rlist .mv{grid-column:1/-1;justify-self:start}}
+body.mob .mobhide{display:none!important}
+</style>
+<section class="band">
+  <div class="head"><div><h2><span class="num">3</span>결과</h2><p class="desc">반 폴더 → <b>아이들</b> 폴더 안에 아이 이름 폴더로 저장돼요.</p></div></div>
+  <div id="sum"></div>
+  <div id="fbar"></div>
+  <ul id="rlist"></ul>
+  <p class="note-title">알림</p>
+  <ul id="log"></ul>
+  <div class="help">
+    <div><b>단체사진</b>아이마다 얼굴 크기·선명도·정면·눈 뜸·위치·웃음 점수를 매겨 기준 점수를 넘은 아이 폴더에 모두 넣어요. 아무도 못 넘으면 제일 잘 나온 아이에게만요.</div>
+    <div><b>_확인필요</b>닮았지만 확실하지 않은 사진이에요. 눈으로 보고 옮겨주세요.</div>
+    <div><b>_미분류</b>아는 얼굴이 없는 사진이에요. 풍경, 뒷모습, 선생님 사진 등.</div>
+  </div>
+  <p style="margin-top:18px;font-size:15px;color:var(--sub)">사진은 기본적으로 이 기기 안에서만 처리돼요. <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
+</section>
+
+<style>
+dialog{border:0;border-radius:20px;padding:24px;width:min(440px,94vw);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog.wide{width:min(760px,94vw)}
+dialog::backdrop{background:#18203a80}
+dialog h3{font-size:26px;margin:0 0 12px}
+dialog textarea,dialog input{width:100%;font:500 17px Pretendard,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog textarea{height:240px}
+dialog .tools{justify-content:flex-end;margin-top:16px}
+.an-faces{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.an-faces canvas{width:150px;height:150px;border-radius:14px;background:#000}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.shape{font-size:20px;font-weight:800;margin:4px 0 12px}
+.feat{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}
+.feat .tr{height:12px;border-radius:6px;background:var(--line);position:relative}
+.feat .tr i{position:absolute;top:-3px;width:4px;height:18px;border-radius:2px;background:var(--ink)}
+.feat .tr .avg{background:var(--sub);opacity:.5}
+.feat .tr .me{background:var(--acc);width:14px;height:14px;top:-1px;border-radius:50%;margin-left:-5px}
+.feat em{font-style:normal;font-weight:700;text-align:right;white-space:nowrap}
+.note{font-size:15px;color:var(--sub);margin-top:12px}
+</style>
+<dialog id="dlg"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="tools" id="dlgA"></div></dialog>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<input type="file" id="dirIn" webkitdirectory hidden>
+<input type="file" id="refIn" accept="image/*" multiple hidden>
+
+<script type="module">
+{
+const HUMAN_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.esm.js';
+const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/models/';
+const MATCH = 0.58, MAYBE = 0.50, MARGIN = 0.03;   // 얼굴 닮음 기준 (높을수록 엄격)
+const MAX_SIDE = 1920, MIN_FACE = 28;
+const GEO_W = 0.1;                       // 이목구비 비율을 얼마나 반영할지
+const LEARN = 0.70, LEARN_MAX = 20, LEARN_FILE = '학습.json';   // 이 이상 확실하면 스스로 학습
+const IMG = /\.(jpe?g|png|webp|bmp|gif)$/i;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const S = { root: null, dirs: {}, kids: [], refs: new Map(), human: null, busy: false, queue: [] };
+
+/* ── 작은 저장소: 지난번 반 폴더 기억 ── */
+const kv = {
+  db: () => new Promise((res, rej) => { const r = indexedDB.open('class-photo-sorter', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }),
+  async get(k) { try { const d = await kv.db(); return await new Promise((res) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }); } catch { return undefined; } },
+  async set(k, v) { try { const d = await kv.db(); await new Promise((res) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch {} },
+};
+const pref = { get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* ── 화면 도우미 ── */
+function status(t, p) { $('#status').textContent = t; if (p != null) $('#bar i').style.width = (p * 100).toFixed(1) + '%'; }
+function log(name, to, bad, why) {
+  const li = document.createElement('li'); if (bad) li.className = 'bad';
+  const tags = (Array.isArray(to) ? to : [to]).map((t) => `<span>${esc(t.replace('_확인필요/', '확인필요 · '))}</span>`).join('');
+  li.innerHTML = `<span class="fn">${esc(name)}</span><span class="to">${tags}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}`;
+  $('#log').prepend(li); while ($('#log').children.length > 200) $('#log').lastChild.remove();
+}
+function dialog(title, bodyHtml, buttons, wide) {
+  return new Promise((res) => {
+    const d = $('#dlg'); d.className = wide ? 'wide' : ''; $('#dlgT').textContent = title; $('#dlgB').innerHTML = bodyHtml; $('#dlgA').innerHTML = '';
+    for (const [label, val, cls] of buttons) {
+      const b = document.createElement('button'); b.className = 'btn ' + (cls || ''); b.textContent = label;
+      b.onclick = () => { const out = val === 'input' ? ($('#dlgB textarea, #dlgB input')?.value ?? '') : val; d.close(); res(out); };
+      $('#dlgA').append(b);
+    }
+    d.onclose = () => res(null); d.showModal(); $('#dlgB textarea, #dlgB input')?.focus();
+  });
+}
+
+/* ── 파일 도우미 ── */
+async function sub(dir, name) { return dir.getDirectoryHandle(name, { create: true }); }
+async function* filesIn(dir) { for await (const [n, h] of dir.entries()) if (h.kind === 'file' && IMG.test(n) && !n.startsWith('.')) yield h; }
+async function countFiles(dir) { let n = 0; for await (const _ of filesIn(dir)) n++; return n; }
+async function save(dir, name, blob) {
+  const dot = name.lastIndexOf('.'), base = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot) : '';
+  let n = name, i = 2;
+  for (;;) {
+    try { const f = await (await dir.getFileHandle(n)).getFile(); if (f.size === blob.size) return n; n = `${base}_${i++}${ext}`; }
+    catch { break; }
+  }
+  const w = await (await dir.getFileHandle(n, { create: true })).createWritable(); await w.write(blob); await w.close(); return n;
+}
+const cleanName = (s) => s.replace(/[\\/:*?"<>|]/g, '').trim();
+
+/* ── 얼굴 인식 ── */
+async function initHuman() {
+  const { Human } = await import(HUMAN_URL);
+  S.human = new Human({
+    modelBasePath: MODEL_URL, backend: 'webgl', cacheSensitivity: 0, debug: false,
+    face: { enabled: true, detector: { rotation: true, maxDetected: 40, minConfidence: 0.45, skipFrames: 0, return: false },
+      mesh: { enabled: true }, iris: { enabled: true }, description: { enabled: true, skipFrames: 0 }, emotion: { enabled: true, skipFrames: 0 },
+      antispoof: { enabled: false }, liveness: { enabled: false } },
+    body: { enabled: false }, hand: { enabled: false }, object: { enabled: false }, gesture: { enabled: false }, segmentation: { enabled: false }, filter: { enabled: false },
+  });
+  await S.human.load(); await S.human.warmup();
+}
+async function toCanvas(file) {
+  const bmp = await decodeImg(file);
+  const s = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); bmp.close?.(); return c;
+}
+function crop(cv, x, y, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(cv, x, y, w, h, 0, 0, w, h); return c; }
+function iou(a, b) {
+  const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
+  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1); return i / Math.min(a[2] * a[3], b[2] * b[3]);
+}
+async function detectAll(cv) {
+  const W = cv.width, H = cv.height, found = [];
+  const add = (res, ox, oy, tw, th) => {
+    for (const f of res.face) {
+      if (!f.embedding?.length || !f.mesh?.length) continue;
+      const [x, y, w, h] = f.box;
+      const edge = (ox > 0 && x < 4) || (oy > 0 && y < 4) || (ox + tw < W && x + w > tw - 4) || (oy + th < H && y + h > th - 4);
+      found.push({ box: [x + ox, y + oy, w, h], mesh: f.mesh.map((p) => [p[0] + ox, p[1] + oy, p[2] || 0]), emb: f.embedding,
+        score: f.boxScore ?? f.score, rot: f.rotation?.angle, emotion: f.emotion || [], edge });
+    }
+  };
+  add(await S.human.detect(cv), 0, 0, W, H);
+  const g = Math.min(4, Math.ceil(Math.max(W, H) / 750));   // 단체사진 속 작은 얼굴도 찾으려고 겹치게 조각내서 한 번 더
+  if (g > 1) {
+    const tw = Math.round(W / g * 1.25), th = Math.round(H / g * 1.25);
+    for (let i = 0; i < g; i++) for (let j = 0; j < g; j++) {
+      const ox = Math.round(i * (W - tw) / (g - 1)), oy = Math.round(j * (H - th) / (g - 1));
+      add(await S.human.detect(crop(cv, ox, oy, tw, th)), ox, oy, tw, th);
+    }
+  }
+  found.sort((a, b) => (a.edge - b.edge) || (b.score - a.score));
+  const keep = [];
+  for (const f of found) if (keep.every((k) => iou(k.box, f.box) < 0.35)) keep.push(f);
+  return keep.filter((f) => Math.min(f.box[2], f.box[3]) >= MIN_FACE);
+}
+const clip = (v) => Math.max(0, Math.min(1, v));
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function sharpness(cv, box) {
+  const [x, y, w, h] = box, c = document.createElement('canvas'); c.width = c.height = 96;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(cv, x, y, w, h, 0, 0, 96, 96);
+  const d = g.getImageData(0, 0, 96, 96).data, gray = new Float32Array(96 * 96);
+  for (let i = 0; i < gray.length; i++) gray[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+  let sum = 0, sq = 0, n = 0;
+  for (let yy = 1; yy < 95; yy++) for (let xx = 1; xx < 95; xx++) {
+    const i = yy * 96 + xx, l = 4 * gray[i] - gray[i - 1] - gray[i + 1] - gray[i - 96] - gray[i + 96];
+    sum += l; sq += l * l; n++;
+  }
+  return sq / n - (sum / n) ** 2;
+}
+function quality(f, cv, maxW) {
+  const W = cv.width, H = cv.height, [x, y, w, h] = f.box, m = f.mesh, d = {};
+  d.size = 0.6 * (w / maxW) + 0.4 * clip(w / 140);
+  d.sharp = clip((Math.log1p(sharpness(cv, f.box)) - 3) / 3);
+  const r = f.rot || { yaw: 0, pitch: 0, roll: 0 };
+  d.front = clip(1 - Math.abs(r.yaw) / 0.6) * clip(1 - Math.max(0, Math.abs(r.pitch) - 0.2) / 0.6) * clip(1 - Math.max(0, Math.abs(r.roll) - 0.25) / 0.6);
+  const cx = x + w / 2, cy = y + h / 2, cut = x < 2 || y < 2 || x + w > W - 2 || y + h > H - 2;
+  d.pos = (1 - Math.hypot((cx - W / 2) / (W / 2), (cy - H / 2) / (H / 2)) / Math.SQRT2) * (cut ? 0.4 : 1);
+  const ear = (t, b, l, rr) => dist(m[t], m[b]) / (dist(m[l], m[rr]) + 1e-6);
+  d.eyes = clip((Math.min(ear(159, 145, 33, 133), ear(386, 374, 362, 263)) - 0.1) / 0.12);
+  const happy = f.emotion.find((e) => e.emotion === 'happy')?.score || 0;
+  d.smile = 0.4 + 0.6 * happy;
+  d.conf = clip((f.score - 0.5) / 0.5);
+  const score = d.size * 25 + d.sharp * 20 + d.front * 20 + d.pos * 10 + d.eyes * 12 + d.smile * 8 + d.conf * 5;
+  return { score: Math.round(score), d };
+}
+/* ── 이목구비 측정: 얼굴 메시 468개 점에서 눈·코·입·턱 길이를 재고, 두 눈 사이 거리로 나눠서 사진 크기와 상관없게 만듦 ── */
+const FEATS = [
+  ['눈 너비', [[33, 133], [362, 263]]], ['눈 높이', [[159, 145], [386, 374]]], ['미간', [[133, 362]]],
+  ['코 길이', [[168, 1]]], ['코 너비', [[129, 358]]], ['입 너비', [[61, 291]]], ['인중', [[2, 0]]],
+  ['얼굴 너비', [[234, 454]]], ['턱 너비', [[172, 397]]], ['얼굴 길이', [[10, 152]]], ['입~턱', [[17, 152]]],
+];
+const GEO_USE = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10];   // 눈 높이는 표정·깜빡임에 따라 바뀌어서 비교에는 안 씀
+const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+function geo(f) {
+  const m = f.mesh; if (!m || m.length < 468) return null;
+  if (f.rot && (Math.abs(f.rot.yaw) > 0.55 || Math.abs(f.rot.pitch) > 0.5)) return null;   // 너무 옆을 보면 재지 않음
+  const mid = (i, j) => [(m[i][0] + m[j][0]) / 2, (m[i][1] + m[j][1]) / 2, (m[i][2] + m[j][2]) / 2];
+  const iod = d3(mid(33, 133), mid(362, 263)) + 1e-6;
+  return FEATS.map(([, pairs]) => pairs.reduce((s, [a, b]) => s + d3(m[a], m[b]), 0) / pairs.length / iod);
+}
+function geoSim(a, b) {
+  if (!a || !b) return null;
+  const d = GEO_USE.reduce((s, i) => s + Math.abs(a[i] - b[i]) / ((a[i] + b[i]) / 2 + 1e-6), 0) / GEO_USE.length;
+  return clip(1 - d / 0.2);
+}
+function faceShape(g) {
+  if (!g) return '';
+  const L = g[9] / g[7], J = g[8] / g[7];
+  if (J < 0.74) return '갸름한 얼굴형';
+  if (L < 1.02 && J > 0.8) return '둥근 얼굴형';
+  if (L > 1.22) return '긴 얼굴형';
+  return '계란형 얼굴형';
+}
+const refEntry = (f, learned) => ({ emb: f.emb, geo: geo(f), learned: !!learned });
+function score(f, refs) {   // 얼굴 특징값(AI) 닮음 + 이목구비 비율 닮음
+  const g = geo(f); let best = -1;
+  for (const r of refs) {
+    const e = S.human.match.similarity(f.emb, r.emb), gs = geoSim(g, r.geo);
+    best = Math.max(best, gs == null ? e : e + GEO_W * (gs - 0.5));
+  }
+  return best;
+}
+function match(faces) {
+  const names = [...S.refs.keys()].filter((n) => S.refs.get(n).length);
+  const sim = faces.map((f) => names.map((n) => score(f, S.refs.get(n))));
+  const pairs = [];
+  sim.forEach((row, fi) => row.forEach((s, ki) => pairs.push([s, fi, ki])));
+  pairs.sort((a, b) => b[0] - a[0]);
+  const out = new Map(), usedF = new Set(), usedK = new Set();
+  for (const [s, fi, ki] of pairs) {
+    if (s < MAYBE) break;
+    if (usedF.has(fi) || usedK.has(ki)) continue;
+    if (sim[fi][ki] < Math.max(...sim[fi])) { usedF.add(fi); continue; }   // 이 얼굴이 제일 닮은 아이가 이미 다른 얼굴로 정해졌으면 건너뜀
+    const second = Math.max(-1, ...sim[fi].filter((_, j) => j !== ki));
+    out.set(fi, { name: names[ki], sim: s, gap: s - second, sure: s >= MATCH && s - second >= MARGIN });
+    usedF.add(fi); usedK.add(ki);
+  }
+  return out;
+}
+async function analyze(file) {
+  const cv = await toCanvas(file), faces = await detectAll(cv);
+  const maxW = Math.max(1, ...faces.map((f) => f.box[2]));
+  const scored = [...match(faces)].map(([fi, m]) => ({ ...m, face: faces[fi], ...quality(faces[fi], cv, maxW) }));
+  const good = +$('#good').value, sure = scored.filter((s) => s.sure), dests = [];
+  if (sure.length === 1) dests.push(sure[0].name);
+  else if (sure.length > 1) {
+    const ok = sure.filter((s) => s.score >= good);
+    (ok.length ? ok : [sure.reduce((a, b) => (b.score > a.score ? b : a))]).forEach((s) => dests.push(s.name));
+  }
+  if (!sure.length) for (const s of scored) dests.push('_확인필요/' + s.name);   // 확실한 아이가 없을 때만 확인필요로
+  if (!dests.length) dests.push('_미분류');
+  return { dests, scored, faceList: faces, faces: faces.length };
+}
+
+/* ── 폰 저장소: 폴더 저장을 못 쓰는 폰에서는 앱 안(IndexedDB)에 같은 구조로 저장 ── */
+const MEM = { files: new Map(), dirs: new Set() };
+const jp = (a, b) => (a ? a + '/' + b : b);
+const decodeImg = (f) => createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(f));
+const memDB = () => new Promise((res, rej) => { const r = indexedDB.open('class-photo-phone', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function memWrite(k, v) { try { const d = await memDB(); await new Promise((res) => { const t = d.transaction('kv', 'readwrite'); if (v === undefined) t.objectStore('kv').delete(k); else t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch {} }
+async function memLoad() {
+  const d = await memDB();
+  const req = (m) => new Promise((res) => { const q = d.transaction('kv').objectStore('kv')[m](); q.onsuccess = () => res(q.result); });
+  const keys = await req('getAllKeys'), vals = await req('getAll');
+  keys.forEach((k, i) => { if (k.startsWith('f:')) MEM.files.set(k.slice(2), vals[i]); else if (k.startsWith('d:')) MEM.dirs.add(k.slice(2)); });
+}
+class MemDir {
+  constructor(path, name) { this.kind = 'directory'; this.path = path; this.name = name; }
+  async getDirectoryHandle(n, { create } = {}) {
+    const p = jp(this.path, n);
+    if (!MEM.dirs.has(p)) { if (!create) throw new DOMException(n, 'NotFoundError'); MEM.dirs.add(p); await memWrite('d:' + p, 1); }
+    return new MemDir(p, n);
+  }
+  async getFileHandle(n, { create } = {}) {
+    const p = jp(this.path, n);
+    if (!MEM.files.has(p)) { if (!create) throw new DOMException(n, 'NotFoundError'); MEM.files.set(p, new Blob([])); await memWrite('f:' + p, new Blob([])); }
+    return new MemFile(p, n);
+  }
+  async *entries() {
+    const pre = this.path ? this.path + '/' : '', seen = new Set();
+    for (const p of [...MEM.dirs, ...MEM.files.keys()]) {
+      if (!p.startsWith(pre) || p === this.path) continue;
+      const first = p.slice(pre.length).split('/')[0], full = pre + first;
+      if (seen.has(first)) continue; seen.add(first);
+      yield full !== p || MEM.dirs.has(full) ? [first, new MemDir(full, first)] : [first, new MemFile(full, first)];
+    }
+  }
+  async removeEntry(n) {
+    const p = jp(this.path, n);
+    for (const k of [...MEM.files.keys()]) if (k === p || k.startsWith(p + '/')) { MEM.files.delete(k); await memWrite('f:' + k); }
+    for (const k of [...MEM.dirs]) if (k === p || k.startsWith(p + '/')) { MEM.dirs.delete(k); await memWrite('d:' + k); }
+  }
+}
+class MemFile {
+  constructor(path, name) { this.kind = 'file'; this.path = path; this.name = name; }
+  async getFile() { const b = MEM.files.get(this.path) || new Blob([]); return new File([b], this.name, { type: b.type || '' }); }
+  async createWritable() {
+    const p = this.path; let data = new Blob([]);
+    return { write: async (d) => { data = d instanceof Blob ? d : new Blob([d]); }, close: async () => { MEM.files.set(p, data); await memWrite('f:' + p, data); } };
+  }
+}
+const MEM_ROOT = new MemDir('', '폰 저장소');
+async function downloadZip(n) {
+  status(`${n} 사진 묶는 중…`);
+  const zip = new JSZip(), files = []; let c = 0;
+  for await (const [nm, h] of (await sub(S.dirs.kids, n)).entries()) if (h.kind === 'file') { const f = await h.getFile(); files.push(new File([f], nm, { type: f.type || 'image/jpeg' })); zip.file(nm, f); c++; }
+  if (!c) return status(`${n} 사진이 아직 없어요`);
+  if (MOBILE && navigator.canShare?.({ files })) {   // 폰: 공유 창 → '이미지 저장'으로 사진 앨범에 바로
+    const how = await dialog(`${n} 사진 ${c}장`, '<p style="margin:0">사진 앨범에 바로 저장하려면 <b>앨범에 저장</b>을 누르고, 나오는 창에서 "이미지 저장"을 고르세요.</p>', [['ZIP 파일로', 'zip', 'ghost'], ['앨범에 저장', 'share', 'hot']]);
+    if (!how) return status('');
+    if (how === 'share') {
+      try { await navigator.share({ files }); return status(`${n} 사진 ${c}장을 보냈어요`); }
+      catch (e) { if (e.name === 'AbortError') return status(''); }
+    }
+  }
+  const blob = await zip.generateAsync({ type: 'blob' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = `${n}.zip`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  status(`${n} 사진 ${c}장을 ZIP 파일로 받았어요`);
+}
+
+/* ── 구글 드라이브 연동: 동의한 사람만. 내 드라이브의 '우리반 사진 분류기' 폴더와 양쪽으로 맞춤 ── */
+const tomb = {   // 지운 것 기록 (다른 기기에서 지운 게 다시 살아나지 않게)
+  all: () => pref.get('tomb', {}),
+  add(p) { const t = tomb.all(); t[p] = { t: Date.now(), dead: true }; pref.set('tomb', t); },
+  del(p) { const t = tomb.all(); for (const k of Object.keys(t)) if (k === p || k.startsWith(p + '/')) t[k] = { t: Date.now(), dead: false }; pref.set('tomb', t); },
+};
+const isDead = (p, list) => list.some((t) => p === t || p.startsWith(t + '/'));
+const G = { on: pref.get('gsync', false), token: null, exp: 0, busy: false, again: false };
+const FOLDER = 'application/vnd.google-apps.folder', GROOT = '우리반 사진 분류기', SYNC_TOPS = ['기준사진', '아이들'];
+function setSync(t) { $('#syncState').textContent = t; }
+function syncLabel() {
+  const last = pref.get('lastSync', 0);
+  setSync(G.on ? `구글 드라이브 연동 중${last ? ' · ' + new Date(last).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : ''}` : '');
+}
+async function gLoad() {
+  if (window.google?.accounts?.oauth2) return;
+  await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = res; sc.onerror = () => rej(new Error('구글 로그인을 불러오지 못했어요')); document.head.append(sc); });
+}
+async function gToken(interactive) {
+  if (G.token && Date.now() < G.exp - 60000) return G.token;
+  if (!interactive) throw new Error('NEED_LOGIN');
+  await gLoad();
+  return new Promise((res, rej) => {
+    google.accounts.oauth2.initTokenClient({
+      client_id: pref.get('gcid', ''), scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: (r) => { if (r.error) return rej(new Error(r.error)); G.token = r.access_token; G.exp = Date.now() + r.expires_in * 1000; res(G.token); },
+      error_callback: (e) => rej(new Error(e.type === 'popup_closed' ? '로그인 창이 닫혔어요' : (e.message || e.type))),
+    }).requestAccessToken();
+  });
+}
+async function gApi(path, opt = {}) {
+  const r = await fetch('https://www.googleapis.com/' + path, { ...opt, headers: { Authorization: 'Bearer ' + G.token, ...(opt.headers || {}) } });
+  if (r.status === 401) { G.token = null; throw new Error('NEED_LOGIN'); }
+  if (!r.ok) throw new Error('드라이브 오류 ' + r.status);
+  return r;
+}
+const gq = (v) => v.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+async function gList(q) {
+  const out = []; let pt = '';
+  do {
+    const r = await (await gApi(`drive/v3/files?q=${encodeURIComponent(q)}&fields=nextPageToken,files(id,name,mimeType)&pageSize=1000${pt ? '&pageToken=' + pt : ''}`)).json();
+    out.push(...r.files); pt = r.nextPageToken || '';
+  } while (pt);
+  return out;
+}
+async function gFolder(parent, name) {
+  const f = (await gList(`name='${gq(name)}' and mimeType='${FOLDER}' and trashed=false and '${parent}' in parents`))[0];
+  if (f) return f.id;
+  return (await (await gApi('drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, mimeType: FOLDER, parents: [parent] }) })).json()).id;
+}
+async function gUpload(parent, name, blob) {
+  const fd = new FormData();
+  fd.append('metadata', new Blob([JSON.stringify({ name, parents: [parent] })], { type: 'application/json' }));
+  fd.append('file', blob);
+  return (await (await gApi('upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', body: fd })).json()).id;
+}
+const gUpdate = (id, blob) => gApi(`upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', body: blob });
+const gTrash = (id) => gApi(`drive/v3/files/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }).catch(() => {});
+const gGet = async (id) => (await gApi(`drive/v3/files/${id}?alt=media`)).blob();
+async function lWrite(dir, name, blob) { const w = await (await dir.getFileHandle(name, { create: true })).createWritable(); await w.write(blob); await w.close(); }
+const embKey = (r) => Array.from(r.emb).slice(0, 8).map((v) => v.toFixed(4)).join(',');
+
+async function syncNow(interactive) {
+  if (!G.on || !S.root) return;
+  if (G.busy || S.busy) { G.again = true; return; }
+  G.busy = true;
+  try {
+    await gToken(interactive);
+    setSync('드라이브와 맞추는 중…');
+    const root = await gFolder('root', GROOT);
+    // 1) 지운 기록 합치기
+    const rootFiles = await gList(`'${root}' in parents and trashed=false`);
+    const tf = rootFiles.find((f) => f.name === '삭제기록.json');
+    let remoteT = {}; try { if (tf) remoteT = JSON.parse(await (await gGet(tf.id)).text()); } catch {}
+    const T = { ...remoteT };
+    for (const [k, v] of Object.entries(tomb.all())) if (!T[k] || T[k].t < v.t) T[k] = v;
+    pref.set('tomb', T);
+    const tb = new Blob([JSON.stringify(T)], { type: 'application/json' });
+    if (tf) await gUpdate(tf.id, tb); else await gUpload(root, '삭제기록.json', tb);
+    const dead = Object.entries(T).filter(([, v]) => v.dead).map(([k]) => k);
+    // 2) 양쪽 목록
+    const remote = new Map(), rdirs = new Map([['', root]]);
+    const walkR = async (id, pre) => { for (const f of await gList(`'${id}' in parents and trashed=false`)) { const p = pre ? pre + '/' + f.name : f.name; if (f.mimeType === FOLDER) { rdirs.set(p, f.id); await walkR(f.id, p); } else if (pre) remote.set(p, f); } };
+    for (const f of rootFiles) if (f.mimeType === FOLDER && SYNC_TOPS.includes(f.name)) { rdirs.set(f.name, f.id); await walkR(f.id, f.name); }
+    const local = new Map(), ldirs = new Set();
+    const walkL = async (dir, pre) => { for await (const [n, h] of dir.entries()) { const p = pre + '/' + n; if (h.kind === 'directory') { ldirs.add(p); await walkL(h, p); } else local.set(p, h); } };
+    for (const t of SYNC_TOPS) { ldirs.add(t); await walkL(await sub(S.root, t), t); }
+    const ensureR = async (p) => { if (rdirs.has(p)) return rdirs.get(p); const i = p.lastIndexOf('/'); const id = await gFolder(await ensureR(i < 0 ? '' : p.slice(0, i)), p.slice(i + 1)); rdirs.set(p, id); return id; };
+    const ensureL = async (p) => { let d = S.root; for (const part of p.split('/')) d = await sub(d, part); return d; };
+    const split = (p) => { const i = p.lastIndexOf('/'); return [p.slice(0, i), p.slice(i + 1)]; };
+    // 3) 지운 것 양쪽에서 지우기
+    for (const d of dead) {
+      if (rdirs.has(d)) { await gTrash(rdirs.get(d)); for (const k of [...rdirs.keys()]) if (isDead(k, [d])) rdirs.delete(k); }
+      for (const [k, f] of [...remote]) if (isDead(k, [d])) { if (k === d) await gTrash(f.id); remote.delete(k); }
+      if (ldirs.has(d) || local.has(d)) { const [pp, nn] = split(d); try { await (await ensureL(pp)).removeEntry(nn, { recursive: true }); } catch {} }
+      for (const k of [...local.keys()]) if (isDead(k, [d])) local.delete(k);
+      for (const k of [...ldirs]) if (isDead(k, [d])) ldirs.delete(k);
+    }
+    // 4) 올리기 / 받기
+    let up = 0, down = 0;
+    const jobsUp = [...local.keys()].filter((k) => !remote.has(k) && !k.endsWith(LEARN_FILE));
+    const jobsDown = [...remote.keys()].filter((k) => !local.has(k) && !k.endsWith(LEARN_FILE) && !isDead(k, dead));
+    for (const d of ldirs) await ensureR(d);
+    for (const d of rdirs.keys()) if (d && !isDead(d, dead)) await ensureL(d);
+    for (const k of jobsUp) { const [pp, nn] = split(k); await gUpload(await ensureR(pp), nn, await local.get(k).getFile()); setSync(`올리는 중 ${++up}/${jobsUp.length}`); }
+    for (const k of jobsDown) { const [pp, nn] = split(k); await lWrite(await ensureL(pp), nn, await gGet(remote.get(k).id)); setSync(`받는 중 ${++down}/${jobsDown.length}`); }
+    // 5) 자동 학습 기록은 양쪽 합치기
+    const learnPaths = new Set([...local.keys(), ...remote.keys()].filter((k) => k.endsWith('/' + LEARN_FILE) && !isDead(k, dead)));
+    for (const k of learnPaths) {
+      const read = async (b) => { try { return JSON.parse(await b.text()); } catch { return []; } };
+      const a = local.has(k) ? await read(await local.get(k).getFile()) : [], b = remote.has(k) ? await read(await gGet(remote.get(k).id)) : [];
+      const seen = new Set(), merged = [];
+      for (const r of [...a, ...b]) { const key = embKey(r); if (!seen.has(key)) { seen.add(key); merged.push(r); } }
+      const out = merged.slice(-LEARN_MAX), blob = new Blob([JSON.stringify(out)], { type: 'application/json' }), [pp, nn] = split(k);
+      if (out.length !== a.length || !local.has(k)) await lWrite(await ensureL(pp), nn, blob);
+      if (out.length !== b.length || !remote.has(k)) { if (remote.has(k)) await gUpdate(remote.get(k).id, blob); else await gUpload(await ensureR(pp), nn, blob); }
+    }
+    pref.set('lastSync', Date.now());
+    if (up || down || dead.length || learnPaths.size) await loadKids();
+    syncLabel();
+    if (up || down) status(`연동 완료: 올림 ${up}장 · 받음 ${down}장`);
+  } catch (e) {
+    setSync(e.message === 'NEED_LOGIN' ? '연동하려면 다시 로그인 필요' : '연동 실패: ' + e.message);
+  } finally {
+    G.busy = false;
+    if (G.again) { G.again = false; syncNow(false); }
+  }
+}
+function autoSync() { if (G.on) syncNow(false); }
+const canOAuth = () => location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+$('#syncBtn').onclick = async () => {
+  const body = `<div class="opt"><b>기본: 이 기기 안에만</b>아무것도 인터넷에 안 올라가요. 폰에서는 이름표의 <b>받기</b>로 사진 앨범에 바로 저장할 수 있어요.</div>
+    <div class="opt"><b>구글 드라이브 연동 ${G.on ? '(켜져 있음)' : '(선택)'}</b>내 구글 드라이브에 저장해서 PC와 폰이 자동으로 같아져요. 동의한 사람만 켤 수 있어요.</div>
+    <div class="opt"><b>아이클라우드</b>애플이 웹페이지에서 아이클라우드에 직접 저장하는 걸 막아둬서 자동 연동은 안 돼요. 대신 PC에서 <b>반 폴더를 iCloud Drive 폴더 안에</b> 만들면 아이폰 '파일' 앱에서 분류된 사진이 자동으로 보여요.</div>`;
+  const btns = G.on ? [['닫기', null, 'ghost'], ['연동 끄기', 'off', 'ghost'], ['지금 맞추기', 'now', 'hot']] : [['닫기', null, 'ghost'], ['구글 드라이브 연동하기', 'on', 'hot']];
+  const v = await dialog('PC·폰 연동', body, btns, true);
+  if (v === 'now') return syncNow(true);
+  if (v === 'off') { G.on = false; pref.set('gsync', false); G.token = null; syncLabel(); return status('연동을 껐어요. 드라이브에 올라간 파일은 드라이브에서 직접 지울 수 있어요.'); }
+  if (v !== 'on') return;
+  if (!canOAuth()) return dialog('인터넷 주소로 열어주세요', '<p style="margin:0">구글 연동은 보안 때문에 <b>https:// 로 시작하는 인터넷 주소</b>로 연 페이지에서만 돼요. 지금처럼 파일을 직접 열면 안 돼요. 이 파일을 GitHub Pages 같은 곳에 올려서 그 주소로 열어주세요.</p>', [['알겠어요', null]]);
+  const ok = await dialog('구글 드라이브 연동 동의', `
+    <div class="opt"><b>올라가는 것</b>아이 이름 명단, 기준 얼굴 사진, 분류된 사진, 자동 학습 기록</div>
+    <div class="opt"><b>저장 위치</b>내 구글 드라이브의 '${GROOT}' 폴더. 내 계정으로만 볼 수 있고, 이 프로그램은 자기가 만든 파일에만 접근해요.</div>
+    <div class="opt"><b>끄는 법</b>언제든 '연동 끄기'. 이미 올라간 파일은 드라이브에서 직접 지우면 돼요.</div>
+    <p class="warnline">아이 얼굴 사진은 민감한 개인정보예요. 원과 학부모에게 동의받은 범위 안에서만 써주세요.</p>
+    <label class="cbox"><input type="checkbox" id="gAgree"> 위 내용을 확인했고 연동에 동의해요</label>
+    <label style="font-weight:700">구글 클라이언트 ID <small style="font-weight:500">(처음 한 번만, 설정 방법은 안내 참고)</small><input id="gCid" value="${esc(pref.get('gcid', ''))}" placeholder="xxxx.apps.googleusercontent.com" style="margin-top:6px"></label>`,
+    [['취소', null, 'ghost'], ['동의하고 연동', 'go', 'hot']], true);
+  if (ok !== 'go') return;
+  const cid = $('#gCid').value.trim();
+  if (!$('#gAgree').checked) return status('동의에 체크해야 연동할 수 있어요.');
+  if (!/\.apps\.googleusercontent\.com$/.test(cid)) return status('구글 클라이언트 ID가 올바르지 않아요.');
+  pref.set('gcid', cid); pref.set('gconsent', new Date().toISOString());
+  G.on = true; pref.set('gsync', true); syncLabel();
+  await syncNow(true);
+};
+$('#syncState').onclick = () => { if (G.on) syncNow(true); };
+syncLabel();
+
+/* ── 반 폴더 ── */
+async function openRoot(h) {
+  S.root = h;
+  S.dirs.ref = await sub(h, '기준사진'); S.dirs.kids = await sub(h, '아이들');
+  S.dirs.inbox = await sub(h, '받은사진'); S.dirs.done = await sub(S.dirs.inbox, '분류완료');
+  $('#folderName').textContent = MOBILE ? '이 폰 안에 저장돼요' : `반 폴더: ${h.name}`;
+  $('#reopenBtn').hidden = true;
+  ['#pasteBtn', '#addBtn'].forEach((s) => ($(s).disabled = false));
+  await loadKids(); readyCheck();
+}
+async function loadKids() {
+  const names = new Set();
+  for (const d of [S.dirs.ref, S.dirs.kids]) for await (const [n, h] of d.entries()) if (h.kind === 'directory' && !n.startsWith('_')) names.add(n);
+  S.kids = [...names].sort((a, b) => a.localeCompare(b, 'ko'));
+  if (S.human) await loadRefs();
+  await renderBoard();
+}
+const biggest = (faces) => faces.reduce((a, b) => (b.box[2] > a.box[2] ? b : a));
+/* ── 스스로 배우기: 아주 확실하게 맞힌 얼굴은 그 아이 기준에 더해서 다음부터 더 잘 알아봄 ── */
+async function learn(name, face) {
+  const list = S.refs.get(name); if (!list) return;
+  const learned = list.filter((r) => r.learned);
+  if (learned.some((r) => S.human.match.similarity(face.emb, r.emb) > 0.9)) return;   // 거의 같은 얼굴은 또 안 넣음
+  list.push(refEntry(face, true));
+  const keep = list.filter((r) => r.learned).slice(-LEARN_MAX);
+  S.refs.set(name, [...list.filter((r) => !r.learned), ...keep]);
+  try {
+    const w = await (await (await sub(S.dirs.ref, name)).getFileHandle(LEARN_FILE, { create: true })).createWritable();
+    await w.write(JSON.stringify(keep.map(({ emb, geo }) => ({ emb: Array.from(emb), geo })))); await w.close();
+  } catch {}
+}
+async function loadRefs() {
+  S.refs = new Map();
+  let i = 0;
+  for (const n of S.kids) {
+    status(`기준사진 읽는 중… ${n}`, i++ / Math.max(1, S.kids.length));
+    const list = [], dir = await sub(S.dirs.ref, n);
+    for await (const fh of filesIn(dir)) {
+      try { const faces = await detectAll(await toCanvas(await fh.getFile())); if (faces.length) list.push(refEntry(biggest(faces))); } catch {}
+    }
+    try { const j = JSON.parse(await (await (await dir.getFileHandle(LEARN_FILE)).getFile()).text()); for (const r of j) list.push({ ...r, learned: true }); } catch {}
+    S.refs.set(n, list);
+  }
+  status('준비 완료! 사진을 넣어주세요.', 0);
+}
+async function renderBoard() {
+  const b = $('#board');
+  if (!S.kids.length) { b.innerHTML = '<div class="empty">아직 아이가 없어요. <b>명단 붙여넣기</b>로 반 아이 이름을 한 번에 넣어보세요.</div>'; return; }
+  const cards = [];
+  for (const n of S.kids) {
+    const rd = await sub(S.dirs.ref, n), kd = await sub(S.dirs.kids, n);
+    let thumb = '', refN = 0;
+    for await (const fh of filesIn(rd)) { if (!thumb) thumb = URL.createObjectURL(await fh.getFile()); refN++; }
+    const photoN = await countFiles(kd), ready = refN >= 1, learnN = (S.refs.get(n) || []).filter((r) => r.learned).length;
+    cards.push(`<div class="tag${ready ? ' ready' : ''}" data-n="${esc(n)}">
+      <button class="face" data-act="ref" aria-label="${esc(n)} 기준사진 넣기" ${thumb ? `style="background-image:url(${thumb})"` : ''}>${thumb ? '' : '사진<br>넣기'}</button>
+      <div><span class="name">${esc(n)}</span><span class="pill">${ready ? (refN >= 2 ? '준비 완료' : '1장 더 추천') : '얼굴 사진 필요'}</span></div>
+      <div class="stats"><span><b>${refN}</b>기준사진</span><span><b>${learnN}</b>자동 학습</span><span><b>${photoN}</b>분류된 사진</span></div>
+      <div class="row"><button data-act="ref">+ 사진</button><button data-act="zip"${photoN ? '' : ' disabled'}>받기</button><button class="del" data-act="del" aria-label="${esc(n)} 삭제">✕</button></div></div>`);
+  }
+  b.innerHTML = cards.join('');
+  renderResults();
+}
+function readyCheck() {
+  const ok = S.root && S.human;
+  ['#filesBtn', '#dirBtn'].forEach((s) => ($(s).disabled = !ok));
+}
+async function addKids(names) {
+  let added = 0;
+  for (let n of names) {
+    n = cleanName(n); if (!n || n.startsWith('_')) continue;
+    if (S.kids.includes(n)) continue;
+    tomb.del('기준사진/' + n); tomb.del('아이들/' + n);
+    await sub(S.dirs.ref, n); await sub(S.dirs.kids, n); S.refs.set(n, []); added++;
+  }
+  await loadKids(); return added;
+}
+function parseRoster(text) {
+  const skip = new Set(['남', '여', '남자', '여자', 'M', 'F', 'm', 'f', '성별', '이름', '성명', '번호']);
+  return text.split(/\r?\n/).map((l) => l.split(/[\t,/ ]+/).filter((p) => p && !/^\d+\.?$/.test(p) && !skip.has(p))[0]).filter(Boolean);
+}
+
+/* ── 버튼 ── */
+$('#pickBtn').onclick = async () => {
+  try { const h = await window.showDirectoryPicker({ id: 'class', mode: 'readwrite' }); await kv.set('root', h); await openRoot(h); }
+  catch (e) { if (e.name !== 'AbortError') status('폴더를 열 수 없어요: ' + e.message); }
+};
+$('#reopenBtn').onclick = async () => {
+  const h = await kv.get('root');
+  if (h && (await h.requestPermission({ mode: 'readwrite' })) === 'granted') await openRoot(h);
+};
+$('#pasteBtn').onclick = async () => {
+  const t = await dialog('명단 붙여넣기', '<p style="margin:0 0 8px">한 줄에 한 명씩 이름만 적어주세요. 출석부에서 복사해 붙여도 번호·성별은 알아서 빼요.</p><textarea placeholder="김민준&#10;이서아&#10;박지호"></textarea>', [['취소', null, 'ghost'], ['추가', 'input', 'hot']]);
+  if (t) { const n = await addKids(parseRoster(t)); status(`${n}명 추가했어요. 이름표마다 기준사진을 넣어주세요.`); }
+};
+$('#addBtn').onclick = async () => {
+  const t = await dialog('아이 추가', '<input placeholder="이름">', [['취소', null, 'ghost'], ['추가', 'input', 'hot']]);
+  if (t) await addKids([t]);
+};
+let refTarget = null;
+$('#board').onclick = async (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act, n = e.target.closest('.tag')?.dataset.n;
+  if (!act || !n) return;
+  if (act === 'ref') {
+    if (!S.human) return status('얼굴인식 준비 중이에요. 잠시만 기다려주세요.');
+    refTarget = n; $('#refIn').value = ''; $('#refIn').click();
+  } else if (act === 'zip') {
+    await downloadZip(n);
+  } else if (act === 'an') {
+    await showAnalysis(n);
+  } else if (act === 'del') {
+    const cnt = await countFiles(await sub(S.dirs.kids, n));
+    const ok = await dialog(`${n} 삭제`, `<p style="margin:0">${esc(n)} 이름표와 기준사진${cnt ? `, 분류된 사진 <b>${cnt}장</b>` : ''}이 지워져요.</p>`, [['취소', false, 'ghost'], ['삭제', true, 'hot']]);
+    if (!ok) return;
+    for (const d of [S.dirs.ref, S.dirs.kids]) { try { await d.removeEntry(n, { recursive: true }); } catch {} }
+    tomb.add('기준사진/' + n); tomb.add('아이들/' + n);
+    S.refs.delete(n); await loadKids(); autoSync();
+  }
+};
+$('#refIn').onchange = async () => {
+  const n = refTarget, files = [...$('#refIn').files]; if (!n || !files.length) return;
+  const dir = await sub(S.dirs.ref, n), list = S.refs.get(n) || [];
+  for (const f of files) {
+    try {
+      const faces = await detectAll(await toCanvas(f));
+      if (!faces.length) { log(f.name, `${n} 기준사진: 얼굴을 못 찾아서 안 넣었어요`, true); continue; }
+      if (faces.length > 1) log(f.name, `${n} 기준사진: 얼굴이 ${faces.length}개라 제일 큰 얼굴을 썼어요`, true);
+      list.push(refEntry(biggest(faces)));
+      await save(dir, f.name, f);
+    } catch (e) { log(f.name, '읽을 수 없는 사진이에요', true); }
+  }
+  S.refs.set(n, list); await renderBoard(); autoSync();
+};
+
+/* ── 얼굴 분석 보기 ── */
+const PARTS = [
+  ['얼굴형', '#11865b', [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109, 10]],
+  ['눈', '#2563eb', [33, 7, 163, 144, 145, 153, 154, 155, 133, 173, 157, 158, 159, 160, 161, 246, 33]],
+  ['눈', '#2563eb', [362, 382, 381, 380, 374, 373, 390, 249, 263, 466, 388, 387, 386, 385, 384, 398, 362]],
+  ['눈썹', '#7c3aed', [70, 63, 105, 66, 107]], ['눈썹', '#7c3aed', [300, 293, 334, 296, 336]],
+  ['코', '#f59e0b', [168, 6, 197, 195, 5, 4, 1, 19, 94, 2]], ['코', '#f59e0b', [129, 98, 97, 2, 326, 327, 358]],
+  ['입', '#f2552c', [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 409, 270, 269, 267, 0, 37, 39, 40, 185, 61]],
+];
+function drawFace(cv, f) {
+  const [x, y, w, h] = f.box, pad = 0.25, sx = x - w * pad, sy = y - h * pad, sw = w * (1 + 2 * pad), sh = h * (1 + 2 * pad);
+  const c = document.createElement('canvas'); c.width = c.height = 300; const g = c.getContext('2d');
+  g.drawImage(cv, sx, sy, sw, sh, 0, 0, 300, 300);
+  const k = 300 / sw, P = (i) => [(f.mesh[i][0] - sx) * k, (f.mesh[i][1] - sy) * (300 / sh)];
+  g.lineWidth = 3; g.lineJoin = 'round';
+  for (const [, col, idx] of PARTS) { g.strokeStyle = col; g.beginPath(); idx.forEach((i, j) => (j ? g.lineTo(...P(i)) : g.moveTo(...P(i)))); g.stroke(); }
+  return c;
+}
+async function showAnalysis(n) {
+  status(`${n} 얼굴 분석 중…`);
+  const dir = await sub(S.dirs.ref, n), shots = [];
+  for await (const fh of filesIn(dir)) {
+    if (shots.length >= 4) break;
+    try { const cv = await toCanvas(await fh.getFile()), fs = await detectAll(cv); if (fs.length) shots.push(drawFace(cv, biggest(fs))); } catch {}
+  }
+  const avg = (gs) => gs.length ? FEATS.map((_, i) => gs.reduce((s, g) => s + g[i], 0) / gs.length) : null;
+  const mine = avg((S.refs.get(n) || []).filter((r) => !r.learned && r.geo).map((r) => r.geo));
+  const kidAvgs = S.kids.map((k) => avg((S.refs.get(k) || []).filter((r) => !r.learned && r.geo).map((r) => r.geo))).filter(Boolean);
+  status('준비 완료! 사진을 넣어주세요.');
+  if (!mine) return dialog(`${n} 얼굴 분석`, '<p>정면 얼굴 기준사진이 없어서 분석할 수 없어요. 정면을 보는 사진을 넣어주세요.</p>', [['닫기', null]]);
+  const rows = FEATS.map(([label], i) => {
+    const vals = kidAvgs.map((a) => a[i]), cls = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const pos = (v) => Math.max(2, Math.min(98, 50 + ((v / cls - 1) / 0.25) * 50));   // 가운데 = 반 평균, 양 끝 = ±25%
+    const diff = Math.round((mine[i] / cls - 1) * 100);
+    const word = kidAvgs.length < 2 ? '' : Math.abs(diff) < 4 ? '반 평균' : `평균보다 ${diff > 0 ? '+' : ''}${diff}%`;
+    return `<div class="feat"><span>${label}</span><div class="tr"><i class="avg" style="left:${pos(cls)}%"></i><i class="me" style="left:${pos(mine[i])}%"></i></div><em>${word}</em></div>`;
+  }).join('');
+  const body = `<div class="an-faces"></div>
+    <div class="legend">${[['얼굴형', '#11865b'], ['눈', '#2563eb'], ['눈썹', '#7c3aed'], ['코', '#f59e0b'], ['입', '#f2552c']].map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
+    <div class="shape">${faceShape(mine)}</div>${rows}
+    <p class="note">주황 점이 ${esc(n)}, 가운데 회색 선이 우리반 평균이에요. 오른쪽일수록 크거나 길어요. 두 눈 사이 거리를 기준으로 재서 사진 크기와 상관없어요.
+    귀는 머리카락에 자주 가려져서 분석에 쓰지 않아요. 실제 구분은 AI 얼굴 특징값이 중심이고, 이목구비 비율은 비슷한 아이끼리 헷갈릴 때 보조로 써요.</p>`;
+  const p = dialog(`${n} 얼굴 분석`, body, [['닫기', null]], true);
+  $('.an-faces').append(...shots);
+  return p;
+}
+
+/* ── 분류 ── */
+async function sortFiles(items, fromInbox) {
+  if (!S.kids.some((n) => S.refs.get(n)?.length)) { status('기준사진이 있는 아이가 없어요. 이름표에 기준사진부터 넣어주세요.'); return; }
+  S.busy = true;
+  let i = 0, skipped = 0;
+  for (const it of items) {
+    const file = it.file || it;
+    status(`${++i} / ${items.length}  ${file.name}`, i / items.length);
+    if (SEEN.has(seenKey(file))) {   // 이미 분류한 사진은 건너뜀
+      skipped++;
+      if (fromInbox) { try { await save(S.dirs.done, file.name, file); await S.dirs.inbox.removeEntry(it.handle.name); } catch {} }
+      continue;
+    }
+    try {
+      const r = await analyze(file), saved = [];
+      for (const d of r.dests) { let dir = S.dirs.kids; for (const part of d.split('/')) dir = await sub(dir, part); saved.push({ path: d, name: await save(dir, file.name, file) }); }
+      const thumb = await thumbOf(file);
+      const why = r.scored.length > 1 ? '얼굴 점수: ' + r.scored.map((s) => `${s.name} ${s.score}점`).join(' · ') : '';
+      pushResult({ name: file.name, file, thumb, dests: r.dests, saved, scored: r.scored, faceList: r.faceList, why });
+      for (const sc of r.scored) if (sc.sure && sc.sim >= LEARN && sc.gap >= 0.08) await learn(sc.name, sc.face);
+      if (fromInbox) { await save(S.dirs.done, file.name, file); await S.dirs.inbox.removeEntry(it.handle.name); }
+      markSeen(file);
+    } catch (e) { pushResult({ name: file.name, file: null, thumb: '', dests: [], saved: [], err: e.message }); }
+    if (i % 5 === 0) renderResults();
+  }
+  S.busy = false; renderResults(); await renderBoard();
+  const done = items.length - skipped;
+  status(`${done}장 분류 끝!${skipped ? ` (이미 분류한 사진 ${skipped}장은 건너뛰었어요)` : ''}`, 1);
+  autoSync();
+}
+/* ── 이미 분류한 사진 기억 (같은 사진을 또 골라도 두 번 안 넣음) ── */
+const SEEN = new Set(), SEEN_MAX = 30000;
+const seenKey = (f) => f.name + '|' + f.size;
+let seenTimer = 0;
+function markSeen(f) {
+  SEEN.delete(seenKey(f)); SEEN.add(seenKey(f));
+  while (SEEN.size > SEEN_MAX) SEEN.delete(SEEN.values().next().value);
+  clearTimeout(seenTimer); seenTimer = setTimeout(() => kv.set('seen', [...SEEN]), 1500);
+}
+kv.get('seen').then((a) => { if (Array.isArray(a)) for (const k of a) SEEN.add(k); });
+
+/* ── 자동으로 볼 폴더: 아이클라우드·원드라이브가 폰 사진을 내려받는 PC 폴더를 지켜보다가 새 사진만 분류 ── */
+const W = { dir: null, since: 0, known: new Set(), n: 0 };
+async function* walkImgs(dir, depth = 0) {
+  for await (const [n, h] of dir.entries()) {
+    if (n.startsWith('.')) continue;
+    if (h.kind === 'file' && IMG.test(n)) yield h;
+    else if (h.kind === 'directory' && depth < 3) yield* walkImgs(h, depth + 1);
+  }
+}
+function watchLabel() {
+  if (!W.dir) return;
+  const since = new Date(W.since).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('#watchName').textContent = `지켜보는 중: ${W.dir.name} (${W.since ? since + ' 이후 사진' : '모든 사진'})`;
+  $('#watchBtn').textContent = '폴더 바꾸기';
+}
+async function startWatch(h, since) { W.dir = h; W.since = since; W.known = new Set(); await kv.set('watch', { h, since }); watchLabel(); }
+$('#watchBtn').onclick = async () => {
+  if (W.pending) {   // 다시 켰을 때 권한 다시 받기
+    if ((await W.pending.h.requestPermission({ mode: 'read' })) === 'granted') { await startWatch(W.pending.h, W.pending.since); W.pending = null; }
+    return;
+  }
+  let h; try { h = await window.showDirectoryPicker({ id: 'watch', mode: 'read' }); } catch { return; }
+  if (S.root && (await S.root.isSameEntry?.(h))) return status('반 폴더 말고, 폰 사진이 들어오는 폴더를 골라주세요.');
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const v = await dialog('어떤 사진부터 분류할까요?', `<p style="margin:0">고른 폴더: <b>${esc(h.name)}</b><br>아이클라우드 사진 폴더에는 예전 사진이 아주 많을 수 있어요.</p>`,
+    [['지금부터 새 사진만', 'now', 'hot'], ['오늘 사진부터', 'today', 'ghost'], ['전부', 'all', 'ghost']]);
+  if (!v) return;
+  await startWatch(h, v === 'now' ? Date.now() : v === 'today' ? start.getTime() : 0);
+  status(`이제 '${h.name}' 폴더에 들어오는 사진을 알아서 분류해요. 이 창은 켜두세요.`);
+};
+async function checkWatch() {
+  if (!W.dir) return [];
+  const out = [], now = Date.now();
+  for await (const fh of walkImgs(W.dir)) {
+    const id = fh.name; if (W.known.has(id)) continue;
+    let f; try { f = await fh.getFile(); } catch { continue; }
+    if (now - f.lastModified < 3000) continue;   // 아직 내려받는 중
+    W.known.add(id);
+    if (f.lastModified >= W.since && !SEEN.has(seenKey(f))) out.push(f);
+  }
+  return out;
+}
+kv.get('watch').then(async (w) => {
+  if (!w?.h || MOBILE) return;
+  try {
+    if ((await w.h.queryPermission({ mode: 'read' })) === 'granted') await startWatch(w.h, w.since);
+    else { W.pending = w; $('#watchBtn').textContent = '자동 폴더 다시 켜기'; $('#watchName').textContent = `${w.h.name} 폴더를 다시 지켜보려면 눌러주세요`; }
+  } catch {}
+});
+
+/* ── 결과 목록: 어디에 들어갔는지 보기 · 고치기 ── */
+const isQ = (d) => d.startsWith('_확인필요/'), isN = (d) => d === '_미분류';
+function pushResult(r) { r.id = (S.seq = (S.seq || 0) + 1); S.results.unshift(r); if (S.results.length > 500) S.results.length = 500; }
+async function thumbOf(file) {
+  try {
+    const bmp = await decodeImg(file);
+    const c = document.createElement('canvas'); c.width = c.height = 144;
+    const s = Math.max(144 / bmp.width, 144 / bmp.height), w = bmp.width * s, h = bmp.height * s;
+    c.getContext('2d').drawImage(bmp, (144 - w) / 2, (144 - h) / 2, w, h); bmp.close?.();
+    return await new Promise((res) => c.toBlob((b) => res(b ? URL.createObjectURL(b) : ''), 'image/jpeg', 0.8));
+  } catch { return ''; }
+}
+function chipsOf(r) {
+  if (r.err) return '<span class="chip none">처리 못 함</span>';
+  return r.dests.map((d) => isN(d) ? '<span class="chip none">미분류</span>'
+    : isQ(d) ? `<span class="chip q">${esc(d.slice(6))} 확인</span>` : `<span class="chip">${esc(d)}</span>`).join('');
+}
+function belongs(r, f) {
+  if (!f) return true;
+  if (f === '_미분류') return r.dests.includes('_미분류');
+  if (f === '_확인필요') return r.dests.some(isQ);
+  return r.dests.includes(f);
+}
+function renderResults() {
+  const R = S.results, cnt = (f) => R.filter((r) => belongs(r, f)).length;
+  const tiles = [...S.kids.map((k) => [k, k]), ['미분류', '_미분류'], ['확인필요', '_확인필요']];
+  $('#sum').innerHTML = tiles.map(([label, f]) => `<button data-f="${esc(f)}" class="${S.filter === f ? 'on' : ''}" aria-pressed="${S.filter === f}"><b>${cnt(f)}</b><span>${esc(label)}</span></button>`).join('');
+  $('#fbar').innerHTML = S.filter ? `<span>${esc(S.filter === '_미분류' ? '미분류' : S.filter === '_확인필요' ? '확인필요' : S.filter)} 사진 ${cnt(S.filter)}장만 보는 중</span><button id="allBtn">전체 보기</button>` : '';
+  const shown = R.filter((r) => belongs(r, S.filter)).slice(0, 300);
+  $('#rlist').innerHTML = shown.length ? shown.map((r) => `<li class="${r.err ? 'err' : ''}">
+      ${r.thumb ? `<img src="${r.thumb}" alt="">` : '<span class="noimg"></span>'}
+      <div><span class="fn">${esc(r.name)}</span><div class="chips">${chipsOf(r)}</div></div>
+      ${r.file ? `<button class="mv" data-mv="${r.id}">옮기기</button>` : '<span></span>'}
+      ${r.why ? `<div class="why">${esc(r.why)}</div>` : ''}</li>`).join('')
+    : `<li class="none">${R.length ? '이 조건에 맞는 사진이 없어요.' : '아직 분류된 사진이 없어요. 사진을 넣으면 여기에 어디로 갔는지 나와요.'}</li>`;
+}
+function pickChild(title, options) {
+  return new Promise((res) => {
+    const d = $('#dlg'); d.className = ''; $('#dlgT').textContent = title;
+    $('#dlgB').innerHTML = `<div class="pick">${options.map((k) => `<button data-v="${esc(k)}">${esc(k === '_미분류' ? '미분류' : k)}</button>`).join('')}</div>`;
+    $('#dlgA').innerHTML = '<button class="btn ghost">취소</button>';
+    $('#dlgA button').onclick = () => d.close();
+    $('#dlgB').onclick = (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (v) { d.close(); res(v); } };
+    d.onclose = () => res(null); d.showModal();
+  });
+}
+async function moveTo(r, target) {
+  status(`${r.name} 옮기는 중…`);
+  for (const s of r.saved) { try { let dir = S.dirs.kids; for (const part of s.path.split('/')) dir = await sub(dir, part); await dir.removeEntry(s.name); tomb.add(`아이들/${s.path}/${s.name}`); } catch {} }
+  let dir = S.dirs.kids; for (const part of target.split('/')) dir = await sub(dir, part);
+  const name = await save(dir, r.name, r.file); tomb.del(`아이들/${target}/${name}`);
+  r.dests = [target]; r.saved = [{ path: target, name }]; r.why = '직접 옮김';
+  let learned = false;
+  if (!isN(target)) {   // 사람이 고친 사진은 확실한 정답이라서 그 아이 기준에 바로 더함
+    const face = r.scored.find((s) => s.name === target)?.face || (r.faceList?.length ? biggest(r.faceList) : null);
+    if (face) { await learn(target, face); learned = true; }
+  }
+  status(`${r.name} → ${isN(target) ? '미분류' : target}${learned ? ' (이 사진으로 더 잘 알아보게 학습했어요)' : ''}`);
+  renderResults(); await renderBoard();
+}
+$('#sum').onclick = (e) => { const f = e.target.closest('[data-f]')?.dataset.f; if (f) { S.filter = S.filter === f ? null : f; renderResults(); } };
+$('#fbar').onclick = (e) => { if (e.target.id === 'allBtn') { S.filter = null; renderResults(); } };
+$('#rlist').onclick = async (e) => {
+  const id = +e.target.closest('[data-mv]')?.dataset.mv; if (!id) return;
+  const r = S.results.find((x) => x.id === id); if (!r?.file) return;
+  const opts = [...S.kids.filter((k) => !r.dests.includes(k)), ...(r.dests.includes('_미분류') ? [] : ['_미분류'])];
+  const t = await pickChild(`${r.name} 어느 아이에게 옮길까요?`, opts);
+  if (t) await moveTo(r, t);
+};
+S.results = []; S.filter = null;
+
+async function filesFromDrop(dt) {
+  const out = [], walk = async (en) => {
+    if (en.isFile) { const f = await new Promise((r) => en.file(r, () => r(null))); if (f && IMG.test(f.name)) out.push(f); }
+    else if (en.isDirectory) { const rd = en.createReader(); let batch; do { batch = await new Promise((r) => rd.readEntries(r, () => r([]))); for (const e of batch) await walk(e); } while (batch.length); }
+  };
+  await Promise.all([...dt.items].map((it) => it.webkitGetAsEntry?.()).filter(Boolean).map(walk));
+  return out;
+}
+const drop = $('#drop');
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('on'); };
+drop.ondragleave = () => drop.classList.remove('on');
+drop.ondrop = async (e) => {
+  e.preventDefault(); drop.classList.remove('on');
+  if (!S.root || !S.human) return status('반 폴더를 고르고 얼굴인식 준비가 끝나면 넣어주세요.');
+  const files = await filesFromDrop(e.dataTransfer);
+  if (S.busy) S.queue.push(...files); else await sortFiles(files, false);
+};
+$('#filesBtn').onclick = () => { $('#fileIn').value = ''; $('#fileIn').click(); };
+$('#dirBtn').onclick = () => { $('#dirIn').value = ''; $('#dirIn').click(); };
+for (const id of ['#fileIn', '#dirIn']) $(id).onchange = async (e) => {
+  const files = [...e.target.files].filter((f) => IMG.test(f.name));
+  if (S.busy) S.queue.push(...files); else await sortFiles(files, false);
+};
+async function tick() {
+  try {
+    if (S.root && S.human && !S.busy) {
+      if (S.queue.length) { const q = S.queue.splice(0); await sortFiles(q, false); }
+      else if ($('#auto').checked) {
+        const items = [], now = Date.now();
+        for await (const fh of filesIn(S.dirs.inbox)) { const f = await fh.getFile(); if (now - f.lastModified > 3000) items.push({ handle: fh, file: f }); }
+        if (items.length) await sortFiles(items, true);
+      }
+      if (!S.busy && W.dir && (W.n++ % 6 === 0)) { const wf = await checkWatch(); if (wf.length) { status(`새 사진 ${wf.length}장 발견 → 분류 시작`); await sortFiles(wf, false); } }
+    }
+  } catch (e) { console.warn(e); }
+  setTimeout(tick, 5000);
+}
+
+/* ── 설정 기억 ── */
+$('#good').value = pref.get('good', 55); $('#goodV').textContent = $('#good').value;
+$('#good').oninput = () => { $('#goodV').textContent = $('#good').value; pref.set('good', +$('#good').value); };
+$('#auto').checked = pref.get('auto', true);
+$('#auto').onchange = () => pref.set('auto', $('#auto').checked);
+
+/* ── 시작 ── */
+const MOBILE = !window.showDirectoryPicker;   // 폴더 저장을 못 쓰는 폰·태블릿: 앱 안에 저장
+if (MOBILE) {
+  document.body.classList.add('mob');
+  $('#folderName').textContent = '이 폰 안에 저장돼요';
+  $('#auto').checked = false;
+  memLoad().then(() => openRoot(MEM_ROOT)).catch((e) => status('저장소를 열지 못했어요: ' + e.message));
+}
+kv.get('root').then((h) => { if (h) { $('#reopenBtn').hidden = false; $('#reopenBtn').textContent = `지난 폴더(${h.name}) 열기`; } });
+status('얼굴인식 준비 중… (처음 한 번은 1분쯤 걸려요)');
+initHuman().then(async () => {
+  readyCheck();
+  if (S.root) await loadRefs(); else status('준비 완료! 위에서 반 폴더를 골라주세요.', 0);
+}).catch((e) => status('얼굴인식을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침 해주세요. (' + e.message + ')'));
+setTimeout(tick, 3000);
+window.__app = { W, SEEN, checkWatch, startWatch, S, G, syncNow, tomb, openRoot, analyze, addKids, parseRoster, sortFiles, detectAll, toCanvas, geo, geoSim, showAnalysis };
+}
+</script>
+</body>
+</html>
