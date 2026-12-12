@@ -1035,7 +1035,11 @@ if (MOBILE) {
   $('#auto').checked = false;
   memLoad().then(() => openRoot(MEM_ROOT)).catch((e) => status('저장소를 열지 못했어요: ' + e.message));
 }
-kv.get('root').then((h) => { if (h) { lastRoot = h; $('#reopenBtn').hidden = false; $('#reopenBtn').textContent = `지난 폴더(${h.name}) 열기`; } });
+kv.get('root').then(async (h) => {
+  if (!h || MOBILE) return;
+  lastRoot = h; $('#reopenBtn').hidden = false; $('#reopenBtn').textContent = `지난 폴더(${h.name}) 열기`;
+  try { if ((await h.queryPermission({ mode: 'readwrite' })) === 'granted' && !S.root) await openRoot(h); } catch {}   // 권한이 남아 있으면 새로고침해도 바로 열기
+});
 status('얼굴인식 준비 중… (처음 한 번은 1분쯤 걸려요)');
 initHuman().then(async () => {
   readyCheck();
