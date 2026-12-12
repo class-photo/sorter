@@ -483,10 +483,10 @@ const isDead = (p, list) => list.some((t) => p === t || p.startsWith(t + '/'));
 const G = { on: pref.get('gsync', false), token: null, exp: 0, busy: false, again: false };
 const GCID = '883003260695-7uoj9e9dvh30nlugah4ih169uqeqnapa.apps.googleusercontent.com';   // 공개돼도 되는 값
 const FOLDER = 'application/vnd.google-apps.folder', GROOT = '우리반 사진 분류기', SYNC_TOPS = ['기준사진', '아이들'];
-function setSync(t) { $('#syncState').textContent = t; }
+function setSync(t) { $('#syncState').textContent = t; $('#syncState').style.cursor = G.on ? 'pointer' : ''; }
 function syncLabel() {
   const last = pref.get('lastSync', 0);
-  setSync(G.on ? `구글 드라이브 연동 중${last ? ' · ' + new Date(last).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : ''}` : '');
+  setSync(G.on ? (last ? `구글 드라이브 연동 중 · ${new Date(last).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : '연동하려면 여기를 눌러 로그인') : '');
 }
 async function gLoad() {
   if (window.google?.accounts?.oauth2) return;
@@ -500,7 +500,8 @@ async function gToken(interactive) {
     google.accounts.oauth2.initTokenClient({
       client_id: GCID, scope: 'https://www.googleapis.com/auth/drive.file',
       callback: (r) => { if (r.error) return rej(new Error(r.error)); G.token = r.access_token; G.exp = Date.now() + r.expires_in * 1000; res(G.token); },
-      error_callback: (e) => rej(new Error(e.type === 'popup_closed' ? '로그인 창이 닫혔어요' : (e.message || e.type))),
+      error_callback: (e) => rej(new Error(e.type === 'popup_closed' ? '로그인 창이 닫혔어요. 위쪽 글씨를 눌러 다시 로그인해주세요'
+        : e.type === 'popup_failed_to_open' ? '로그인 창이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용한 뒤 위쪽 글씨를 눌러주세요' : (e.message || e.type))),
     }).requestAccessToken();
   });
 }
@@ -614,19 +615,22 @@ $('#syncBtn').onclick = async () => {
   if (v === 'off') { G.on = false; pref.set('gsync', false); G.token = null; syncLabel(); return status('연동을 껐어요. 드라이브에 올라간 파일은 드라이브에서 직접 지울 수 있어요.'); }
   if (v !== 'on') return;
   if (!canOAuth()) return dialog('인터넷 주소로 열어주세요', '<p style="margin:0">구글 연동은 보안 때문에 <b>https:// 로 시작하는 인터넷 주소</b>로 연 페이지에서만 돼요. 지금처럼 파일을 직접 열면 안 돼요. 이 파일을 GitHub Pages 같은 곳에 올려서 그 주소로 열어주세요.</p>', [['알겠어요', null]]);
-  const ok = await dialog('구글 드라이브 연동 동의', `
+  const okP = dialog('구글 드라이브 연동 동의', `
     <div class="opt"><b>올라가는 것</b>아이 이름 명단, 기준 얼굴 사진, 분류된 사진, 자동 학습 기록</div>
     <div class="opt"><b>저장 위치</b>내 구글 드라이브의 '${GROOT}' 폴더. 내 계정으로만 볼 수 있고, 이 프로그램은 자기가 만든 파일에만 접근해요.</div>
     <div class="opt"><b>끄는 법</b>언제든 '연동 끄기'. 이미 올라간 파일은 드라이브에서 직접 지우면 돼요.</div>
     <p class="warnline">아이 얼굴 사진은 민감한 개인정보예요. 원과 학부모에게 동의받은 범위 안에서만 써주세요.</p>
     <label class="cbox"><input type="checkbox" id="gAgree"> 위 내용을 확인했고 연동에 동의해요</label>`,
     [['취소', null, 'ghost'], ['동의하고 연동', 'go', 'hot']], true);
-  if (ok !== 'go') return;
-  if (!$('#gAgree').checked) return status('동의에 체크해야 연동할 수 있어요.');
+  const goBtn = $('#dlgA .btn.hot'); goBtn.disabled = true;   // 체크해야 누를 수 있게
+  $('#gAgree').onchange = () => { goBtn.disabled = !$('#gAgree').checked; };
+  if ((await okP) !== 'go') return;
   pref.set('gconsent', new Date().toISOString());
-  G.on = true; pref.set('gsync', true); syncLabel();
+  G.on = true; pref.set('gsync', true);
+  setSync('구글 로그인 창을 여는 중…');
   await syncNow(true);
 };
+if (canOAuth()) gLoad().catch(() => {});   // 로그인 창이 바로 뜨도록 미리 불러둠
 $('#syncState').onclick = () => { if (G.on) syncNow(true); };
 syncLabel();
 
