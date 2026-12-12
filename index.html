@@ -717,9 +717,16 @@ $('#pickBtn').onclick = async () => {
   try { const h = await window.showDirectoryPicker({ id: 'class', mode: 'readwrite' }); await kv.set('root', h); await openRoot(h); }
   catch (e) { if (e.name !== 'AbortError') status('폴더를 열 수 없어요: ' + e.message); }
 };
+let lastRoot = null;   // 페이지 열 때 미리 불러둠 (누르는 순간 바로 권한을 물어야 크롬이 허락함)
 $('#reopenBtn').onclick = async () => {
-  const h = await kv.get('root');
-  if (h && (await h.requestPermission({ mode: 'readwrite' })) === 'granted') await openRoot(h);
+  if (!lastRoot) return status('지난 폴더 정보를 불러오는 중이에요. 잠시 후 다시 눌러주세요.');
+  try {
+    const p = await lastRoot.requestPermission({ mode: 'readwrite' });
+    if (p === 'granted') await openRoot(lastRoot);
+    else status('폴더 권한을 허락해야 열 수 있어요. 안 되면 [반 폴더 고르기]로 같은 폴더를 골라주세요.');
+  } catch (e) {
+    status('지난 폴더를 열 수 없어요. [반 폴더 고르기]로 같은 폴더를 다시 골라주세요.');
+  }
 };
 $('#pasteBtn').onclick = async () => {
   const t = await dialog('명단 붙여넣기', '<p style="margin:0 0 8px">한 줄에 한 명씩 이름만 적어주세요. 출석부에서 복사해 붙여도 번호·성별은 알아서 빼요.</p><textarea placeholder="김민준&#10;이서아&#10;박지호"></textarea>', [['취소', null, 'ghost'], ['추가', 'input', 'hot']]);
@@ -1025,7 +1032,7 @@ if (MOBILE) {
   $('#auto').checked = false;
   memLoad().then(() => openRoot(MEM_ROOT)).catch((e) => status('저장소를 열지 못했어요: ' + e.message));
 }
-kv.get('root').then((h) => { if (h) { $('#reopenBtn').hidden = false; $('#reopenBtn').textContent = `지난 폴더(${h.name}) 열기`; } });
+kv.get('root').then((h) => { if (h) { lastRoot = h; $('#reopenBtn').hidden = false; $('#reopenBtn').textContent = `지난 폴더(${h.name}) 열기`; } });
 status('얼굴인식 준비 중… (처음 한 번은 1분쯤 걸려요)');
 initHuman().then(async () => {
   readyCheck();
