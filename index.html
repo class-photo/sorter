@@ -725,7 +725,10 @@ $('#reopenBtn').onclick = async () => {
     if (p === 'granted') await openRoot(lastRoot);
     else status('폴더 권한을 허락해야 열 수 있어요. 안 되면 [반 폴더 고르기]로 같은 폴더를 골라주세요.');
   } catch (e) {
-    status('지난 폴더를 열 수 없어요. [반 폴더 고르기]로 같은 폴더를 다시 골라주세요.');
+    if (e.name === 'NotFoundError') { $('#reopenBtn').hidden = true; kv.set('root', null); }
+    status(e.name === 'NotFoundError'
+      ? `'${lastRoot.name}' 폴더를 찾을 수 없어요. 옮겼거나 이름을 바꿨거나 지운 것 같아요. [반 폴더 고르기]로 지금 있는 위치의 폴더를 골라주세요.`
+      : '지난 폴더를 열 수 없어요. [반 폴더 고르기]로 같은 폴더를 다시 골라주세요.');
   }
 };
 $('#pasteBtn').onclick = async () => {
